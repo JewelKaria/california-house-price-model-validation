@@ -1,0 +1,5 @@
+,Fold 1,Fold 2,Fold 3,Fold 4,Fold 5,Mean RMSE,Std,Mean R2
+Linear Regression,0.734,0.725,0.697,0.733,0.713,0.721,0.016,0.611
+Ridge Regression (alpha=1),0.734,0.725,0.697,0.733,0.713,0.721,0.016,0.611
+Decision Tree (no limits),0.756,0.686,0.721,0.749,0.753,0.733,0.03,0.597
+Decision Tree (max_depth=5),0.737,0.724,0.721,0.728,0.705,0.723,0.012,0.609

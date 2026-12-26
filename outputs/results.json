@@ -1,0 +1,303 @@
+{
+  "data_source": "Kaggle/GitHub CSV (housing.csv)",
+  "n_rows": 20640,
+  "n_train": 16512,
+  "n_test": 4128,
+  "overfit_table": [
+    {
+      "Model": "Linear Regression",
+      "Train RMSE": 0.7197,
+      "Test RMSE": 0.7455,
+      "Train R2": 0.6126,
+      "Test R2": 0.5759,
+      "RMSE gap (test - train)": 0.0258,
+      "Diagnosis": "Underfitting (high bias)"
+    },
+    {
+      "Model": "Ridge Regression (alpha=1)",
+      "Train RMSE": 0.7197,
+      "Test RMSE": 0.7455,
+      "Train R2": 0.6126,
+      "Test R2": 0.5759,
+      "RMSE gap (test - train)": 0.0258,
+      "Diagnosis": "Underfitting (high bias)"
+    },
+    {
+      "Model": "Decision Tree (no limits)",
+      "Train RMSE": 0.0,
+      "Test RMSE": 0.7032,
+      "Train R2": 1.0,
+      "Test R2": 0.6227,
+      "RMSE gap (test - train)": 0.7032,
+      "Diagnosis": "Overfitting (high variance)"
+    },
+    {
+      "Model": "Decision Tree (max_depth=5)",
+      "Train RMSE": 0.6959,
+      "Test RMSE": 0.7242,
+      "Train R2": 0.6377,
+      "Test R2": 0.5997,
+      "RMSE gap (test - train)": 0.0283,
+      "Diagnosis": "Underfitting (high bias)"
+    }
+  ],
+  "validation_curve": {
+    "best_depth": 9,
+    "cv_rmse_best": 0.6497307786135991,
+    "train_rmse_depth20": 0.06730268846657936,
+    "cv_rmse_depth20": 0.7339549941314584,
+    "cv_rmse_depth1": 0.9597926391146492
+  },
+  "cv_table": [
+    {
+      "Model": "Linear Regression",
+      "Fold 1": 0.7339,
+      "Fold 2": 0.7252,
+      "Fold 3": 0.6973,
+      "Fold 4": 0.7334,
+      "Fold 5": 0.7128,
+      "Mean RMSE": 0.7205,
+      "Std": 0.0155,
+      "Mean R2": 0.6115
+    },
+    {
+      "Model": "Ridge Regression (alpha=1)",
+      "Fold 1": 0.7339,
+      "Fold 2": 0.7252,
+      "Fold 3": 0.6973,
+      "Fold 4": 0.7334,
+      "Fold 5": 0.7128,
+      "Mean RMSE": 0.7205,
+      "Std": 0.0155,
+      "Mean R2": 0.6115
+    },
+    {
+      "Model": "Decision Tree (no limits)",
+      "Fold 1": 0.7564,
+      "Fold 2": 0.686,
+      "Fold 3": 0.7207,
+      "Fold 4": 0.7492,
+      "Fold 5": 0.7532,
+      "Mean RMSE": 0.7331,
+      "Std": 0.0299,
+      "Mean R2": 0.5973
+    },
+    {
+      "Model": "Decision Tree (max_depth=5)",
+      "Fold 1": 0.7366,
+      "Fold 2": 0.7237,
+      "Fold 3": 0.7205,
+      "Fold 4": 0.7277,
+      "Fold 5": 0.7051,
+      "Mean RMSE": 0.7227,
+      "Std": 0.0115,
+      "Mean R2": 0.6092
+    }
+  ],
+  "split_variability": [
+    {
+      "Model": "Decision Tree (max_depth=5)",
+      "min": 0.689,
+      "max": 0.735,
+      "mean": 0.713,
+      "std": 0.011
+    },
+    {
+      "Model": "Linear Regression",
+      "min": 0.708,
+      "max": 0.756,
+      "mean": 0.728,
+      "std": 0.01
+    }
+  ],
+  "dt_brief_grid": {
+    "params": {
+      "max_depth": 10,
+      "min_samples_split": 10
+    },
+    "cv_rmse": 0.6430741380296059
+  },
+  "early_stopping_iters": 334,
+  "tuning_table": [
+    {
+      "Model": "Decision Tree (brief grid)",
+      "Search space": "max_depth x min_samples_split",
+      "Combinations": 12,
+      "Best parameters": {
+        "max_depth": 10,
+        "min_samples_split": 10
+      },
+      "Best CV RMSE": 0.6431
+    },
+    {
+      "Model": "Decision Tree (wider grid)",
+      "Search space": "max_depth x min_samples_leaf",
+      "Combinations": 35,
+      "Best parameters": {
+        "max_depth": 15,
+        "min_samples_leaf": 20
+      },
+      "Best CV RMSE": 0.6151
+    },
+    {
+      "Model": "Ridge Regression",
+      "Search space": "alpha (13 values)",
+      "Combinations": 13,
+      "Best parameters": {
+        "alpha": 3.1622776601683795
+      },
+      "Best CV RMSE": 0.7205
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Search space": "learning_rate x max_iter x max_leaf_nodes",
+      "Combinations": 8,
+      "Best parameters": {
+        "learning_rate": 0.05,
+        "max_iter": 400,
+        "max_leaf_nodes": 31
+      },
+      "Best CV RMSE": 0.461
+    },
+    {
+      "Model": "Gradient Boosting + engineered features",
+      "Search space": "same as above",
+      "Combinations": 8,
+      "Best parameters": {
+        "learning_rate": 0.1,
+        "max_iter": 400,
+        "max_leaf_nodes": 31
+      },
+      "Best CV RMSE": 0.4519
+    }
+  ],
+  "learning_curve_end": {
+    "Linear Regression": {
+      "train_rmse": 0.7195732747946746,
+      "cv_rmse": 0.720509897546979
+    },
+    "Decision Tree - no limits": {
+      "train_rmse": 2.886607134694645e-16,
+      "cv_rmse": 0.7328431048537685
+    },
+    "Decision Tree - tuned": {
+      "train_rmse": 0.5087629402864755,
+      "cv_rmse": 0.6157703401206625
+    },
+    "Gradient Boosting - tuned (engineered features)": {
+      "train_rmse": 0.32456913637607615,
+      "cv_rmse": 0.4506573452899053
+    }
+  },
+  "final_table": [
+    {
+      "Model": "Gradient Boosting (tuned + engineered features)",
+      "Rank": 1,
+      "Stage": "Task 3 (tuned)",
+      "CV RMSE (mean)": 0.4519,
+      "CV RMSE (std)": 0.0109,
+      "Train RMSE": 0.331,
+      "Test RMSE": 0.4379,
+      "Test MAE": 0.2845,
+      "Test R2": 0.8537,
+      "Train R2": 0.9181,
+      "Overfit gap (Train R2 - Test R2)": 0.0644
+    },
+    {
+      "Model": "Gradient Boosting (tuned)",
+      "Rank": 2,
+      "Stage": "Task 3 (tuned)",
+      "CV RMSE (mean)": 0.461,
+      "CV RMSE (std)": 0.0122,
+      "Train RMSE": 0.3531,
+      "Test RMSE": 0.4489,
+      "Test MAE": 0.2971,
+      "Test R2": 0.8462,
+      "Train R2": 0.9068,
+      "Overfit gap (Train R2 - Test R2)": 0.0605
+    },
+    {
+      "Model": "Decision Tree (tuned)",
+      "Rank": 3,
+      "Stage": "Task 3 (tuned)",
+      "CV RMSE (mean)": 0.6151,
+      "CV RMSE (std)": 0.0209,
+      "Train RMSE": 0.5055,
+      "Test RMSE": 0.5982,
+      "Test MAE": 0.4044,
+      "Test R2": 0.7269,
+      "Train R2": 0.8088,
+      "Overfit gap (Train R2 - Test R2)": 0.0819
+    },
+    {
+      "Model": "Ridge (tuned)",
+      "Rank": 4,
+      "Stage": "Task 3 (tuned)",
+      "CV RMSE (mean)": 0.7205,
+      "CV RMSE (std)": 0.0139,
+      "Train RMSE": 0.7197,
+      "Test RMSE": 0.7454,
+      "Test MAE": 0.5335,
+      "Test R2": 0.576,
+      "Train R2": 0.6126,
+      "Overfit gap (Train R2 - Test R2)": 0.0366
+    },
+    {
+      "Model": "Ridge Regression (alpha=1)",
+      "Rank": 5,
+      "Stage": "Task 2 (untuned)",
+      "CV RMSE (mean)": 0.7205,
+      "CV RMSE (std)": 0.0139,
+      "Train RMSE": 0.7197,
+      "Test RMSE": 0.7455,
+      "Test MAE": 0.5336,
+      "Test R2": 0.5759,
+      "Train R2": 0.6126,
+      "Overfit gap (Train R2 - Test R2)": 0.0367
+    },
+    {
+      "Model": "Linear Regression (baseline)",
+      "Rank": 6,
+      "Stage": "Task 2 (untuned)",
+      "CV RMSE (mean)": 0.7205,
+      "CV RMSE (std)": 0.0139,
+      "Train RMSE": 0.7197,
+      "Test RMSE": 0.7455,
+      "Test MAE": 0.5336,
+      "Test R2": 0.5759,
+      "Train R2": 0.6126,
+      "Overfit gap (Train R2 - Test R2)": 0.0367
+    },
+    {
+      "Model": "Decision Tree (max_depth=5)",
+      "Rank": 7,
+      "Stage": "Task 2 (untuned)",
+      "CV RMSE (mean)": 0.7227,
+      "CV RMSE (std)": 0.0103,
+      "Train RMSE": 0.6959,
+      "Test RMSE": 0.7242,
+      "Test MAE": 0.5223,
+      "Test R2": 0.5997,
+      "Train R2": 0.6377,
+      "Overfit gap (Train R2 - Test R2)": 0.0379
+    }
+  ],
+  "best_model": "Gradient Boosting (tuned + engineered features)",
+  "nested_cv": {
+    "Decision Tree (tuned)": {
+      "nested_cv_rmse": 0.612862096023395,
+      "nested_std": 0.014021817303966413,
+      "plain_grid_cv_rmse": 0.6151263743569719
+    },
+    "Gradient Boosting (tuned + engineered features)": {
+      "nested_cv_rmse": 0.4499888659892105,
+      "nested_std": 0.015224466077403883,
+      "plain_grid_cv_rmse": 0.4519493169012886
+    }
+  },
+  "final_metrics": {
+    "MAE": 0.2844590169514466,
+    "RMSE": 0.43785853341798686,
+    "R2": 0.8536944583939615
+  }
+}

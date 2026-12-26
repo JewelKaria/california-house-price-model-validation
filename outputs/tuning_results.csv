@@ -1,0 +1,6 @@
+Model,Search space,Combinations,Best parameters,Best CV RMSE
+Decision Tree (brief grid),max_depth x min_samples_split,12,"{'max_depth': 10, 'min_samples_split': 10}",0.6431
+Decision Tree (wider grid),max_depth x min_samples_leaf,35,"{'max_depth': 15, 'min_samples_leaf': 20}",0.6151
+Ridge Regression,alpha (13 values),13,{'alpha': np.float64(3.1622776601683795)},0.7205
+Gradient Boosting,learning_rate x max_iter x max_leaf_nodes,8,"{'learning_rate': 0.05, 'max_iter': 400, 'max_leaf_nodes': 31}",0.461
+Gradient Boosting + engineered features,same as above,8,"{'learning_rate': 0.1, 'max_iter': 400, 'max_leaf_nodes': 31}",0.4519
